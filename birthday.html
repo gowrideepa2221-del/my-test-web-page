@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Mine 💙🫂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: 'Engravers MT', sans-serif;
+    overflow-x: hidden;
+    color: white;
+
+    /* ✅ Background Image */
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                url("background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Title Glow */
+h1 {
+    margin-top: 60px;
+    font-size: 45px;
+    letter-spacing: 2px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 35px pink; }
+}
+
+/* Button Style */
+button {
+    padding: 15px 40px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    color: #ff4e50;
+    cursor: pointer;
+    margin: 25px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.8);
+    transition: 0.4s;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+button:hover {
+    background: #ffe6f0;
+    transform: scale(1.15);
+}
+
+/* Slideshow Card */
+.card {
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.2);
+    border-radius: 25px;
+    padding: 25px;
+    width: 85%;
+    max-width: 420px;
+    margin: auto;
+    box-shadow: 0 0 40px rgba(255,255,255,0.7);
+    display: none;
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+#slideshow img {
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 0 30px white;
+    transition: opacity 1s ease-in-out;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Open Heart Button Hidden */
+#heartBtn {
+    display: none;
+    animation: fadeIn 2s ease;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Birthday Thangapullaa🎀💙🫂</h1>
+
+<button id="startBtn" onclick="startShow()">For You, My Love😘</button>
+
+<div id="slideshow" class="card">
+    <img id="slideImage" src="photo1.png">
+</div>
+
+<button id="heartBtn" onclick="goToNextPage()">Open My Heart 💌</button>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<script>
+let images = ["photo1.png", "photo2.png", "photo3.png"];
+let i = 0;
+let slideInterval;
+
+/* Start Show */
+function startShow() {
+    document.getElementById("slideshow").style.display = "block";
+    document.getElementById("bgMusic").play();
+    document.getElementById("startBtn").style.display = "none";
+    document.getElementById("heartBtn").style.display = "inline-block";
+
+    if(!slideInterval){
+        slideInterval = setInterval(function() {
+            i = (i + 1) % images.length;
+            let img = document.getElementById("slideImage");
+            img.style.opacity = 0;
+            setTimeout(()=>{
+                img.src = images[i];
+                img.style.opacity = 1;
+            },500);
+        }, 3000);
+    }
+}
+
+/* Go to Next Page */
+function goToNextPage() {
+    window.location.href = "letter.html";
+}
+
+/* Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 25 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
